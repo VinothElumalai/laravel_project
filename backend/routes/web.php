@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\SmsController;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\WelcomeMail;
 
@@ -28,6 +30,8 @@ Route::get('/send-mail', function () {
 
     return 'Mail Sent Successfully';
 });
+
+Route::post('/send-sms', [SmsController::class, 'sendSMS']);
 //Brands
 // Route::prefix('brands')->middleware(['auth', 'isAdmin'])->group(function () {
 Route::prefix('brands')->group(function () {
@@ -37,4 +41,15 @@ Route::prefix('brands')->group(function () {
     Route::delete('delete/{id}', [BrandController::class, 'destroy']);
     Route::get('edit/{id}', [BrandController::class, 'edit']);
     Route::post('update/{id}', [BrandController::class, 'update']);
+});
+
+//Menus
+
+Route::prefix('menus')->group(function () {
+    Route::get('/', [MenuController::class, 'index'])->name('menus.index');
+    Route::get('/create', [MenuController::class, 'create'])->name('menus.create');
+    Route::post('/store', [MenuController::class, 'store'])->name('menus.store');
+    Route::delete('/delete/{id}', [MenuController::class, 'destroy'])->name('menus.delete');
+    Route::get('/edit/{id}', [MenuController::class, 'edit'])->name('menus.edit');
+    Route::post('/update/{id}', [MenuController::class, 'update'])->name('menus.update');
 });
